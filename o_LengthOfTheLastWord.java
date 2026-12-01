@@ -9,14 +9,14 @@ public class LengthOfLastWord {
 
     public static int lengthOfLastWord(String s) {
         int right = s.length() - 1, left = 0;
-        while(s.charAt(right) == ' ') {
+        while(right>=0 && s.charAt(right) == ' ') {
             right--;
         }
         left = right;
 
-        while(s.charAt(left) != ' ') {
+        while(left >=0 && s.charAt(left) != ' ') {
             left--;
         }
         return right - left;
-    }
+    } //TC: O(n), SC: O(1)
 }
