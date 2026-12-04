@@ -1,0 +1,24 @@
+package dsa.interview.mc;
+
+public class q_JumpGame {
+    public static void main(String[] args) {
+        int[] nums = {1, 1 , 2, 5, 2, 1, 0, 0, 1, 3};
+        //int[] nums = {1, 1 , 2, 3, 2, 1, 0, 0, 1, 3};
+        boolean canJump = canJump(nums);
+        System.out.println("Can jump to last: " + canJump);
+    }
+
+    public static boolean canJump(int[] nums) {
+        int finalPosition = nums.length - 1;
+
+        //start with second last index
+        for(int i = nums.length - 2; i >= 0; i--) {
+            // If you can reach to final position from this index
+            // then update the final position flag
+            if(nums[i] + i >= finalPosition) {
+                finalPosition = i;
+            }
+        }
+        return finalPosition == 0;
+    }
+}
